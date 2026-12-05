@@ -14,7 +14,7 @@ cask "razer-seiren" do
 
   url "https://github.com/yterry/razer-seiren-macos/releases/download/v#{version}/Seiren-#{version}.zip"
   name "Seiren"
-  desc "Voice and lighting toolkit for Razer Seiren mics - EQ, noise suppression, monitoring, Chroma"
+  desc "Voice and lighting toolkit for Razer Seiren mics"
   homepage "https://github.com/yterry/razer-seiren-macos"
 
   livecheck do
@@ -29,8 +29,14 @@ cask "razer-seiren" do
 
   uninstall quit: "com.yterry.seiren-mac"
 
-  zap trash: [
-    "~/Library/Application Support/Seiren",
-    "~/Library/Preferences/com.yterry.seiren-mac.plist",
-  ]
+  zap delete: "/Library/Audio/Plug-Ins/HAL/SeirenFX.driver",
+      trash:  [
+        "~/Library/Application Support/seiren-mac",
+        "~/Library/Preferences/com.yterry.seiren-mac.plist",
+      ]
+
+  caveats <<~EOS
+    Seiren runs in the menu bar. Open it from /Applications, then click the microphone icon.
+    Uninstalling leaves the Seiren FX audio driver in place. Remove it first from the app's menu (Voice > Uninstall Seiren FX...), or uninstall with --zap.
+  EOS
 end

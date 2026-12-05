@@ -25,6 +25,25 @@ gets you headphone monitoring right away; to unlock the EQ + noise suppression a
 process what other apps record, open **🎙 → Voice ▸ Install Seiren FX…** once (it
 asks for your password — a one-time admin prompt to install the audio device).
 
+## Uninstall
+
+```sh
+brew uninstall --cask razer-seiren
+```
+
+This quits and removes Seiren.app, but leaves the Seiren FX audio driver and your settings in place.
+To remove the driver as well, open **🎙 → Voice ▸ Uninstall Seiren FX…** in the app before you run it.
+
+To remove the app, the driver and your settings in one step:
+
+```sh
+brew uninstall --zap --cask razer-seiren
+```
+
+`--zap` also deletes `/Library/Audio/Plug-Ins/HAL/SeirenFX.driver`, `~/Library/Application Support/seiren-mac` and `~/Library/Preferences/com.yterry.seiren-mac.plist`.
+It asks for your password to delete the driver.
+A deleted driver stays loaded until the audio service restarts or you restart the Mac.
+
 ## Releasing (maintainer)
 
 After a new release of the app is published:
